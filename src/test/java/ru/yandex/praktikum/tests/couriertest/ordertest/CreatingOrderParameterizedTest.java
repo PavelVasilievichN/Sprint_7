@@ -9,14 +9,14 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import ru.yandex.praktikum.courier.order.Order;
 import ru.yandex.praktikum.courier.order.OrderData;
-import ru.yandex.praktikum.courier.step.StepMethods;
+import ru.yandex.praktikum.courier.order.OrderStep;
 
 @RunWith(Parameterized.class)
 public class CreatingOrderParameterizedTest {
     private final Order order;
     private String trackNomer;
 
-    StepMethods functional = new StepMethods();
+    OrderStep functional = new OrderStep();
     public CreatingOrderParameterizedTest(Order order) {
         this.order = order;
     }
