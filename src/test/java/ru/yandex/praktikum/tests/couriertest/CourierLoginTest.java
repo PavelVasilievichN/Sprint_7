@@ -9,6 +9,7 @@ import org.junit.Test;
 import ru.yandex.praktikum.courier.Courier;
 import ru.yandex.praktikum.courier.CourierStep;
 
+import static org.apache.http.HttpStatus.*;
 import static ru.yandex.praktikum.courier.CourierGenerator.*;
 
 public class CourierLoginTest {
@@ -32,7 +33,7 @@ public class CourierLoginTest {
     public void checkingThatCourierCanLogIn(){
         functional.creatingCourier(new Courier(login, password, firstName));
         Response courierLogin = functional.loginCourier(new Courier(login, password, ""));
-        functional.verifyResponseFieldIdNotNullValue(courierLogin, 200);
+        functional.verifyResponseFieldIdNotNullValue(courierLogin, SC_OK);
         id = courierLogin.path("id").toString();
     }
 
@@ -41,7 +42,7 @@ public class CourierLoginTest {
     @Description("При авторизации курьера только с логином, код ответа 400 и тело ответа {message: Недостаточно данных для входа}")
     public void checkingAuthorizationFillingWithoutFieldPassword(){
         Response courierLogin = functional.loginCourier(new Courier(login, "", ""));
-        functional.verifyErrorResponse(courierLogin, 400, "Недостаточно данных для входа");
+        functional.verifyErrorResponse(courierLogin, SC_BAD_REQUEST, "Недостаточно данных для входа");
     }
 
     @Test
@@ -49,7 +50,7 @@ public class CourierLoginTest {
     @Description("При авторизации курьера только с паролем, код ответа 400 и тело ответа {message: Недостаточно данных для входа}")
     public void checkingAuthorizationFillingWithoutFieldLogin(){
         Response courierLogin = functional.loginCourier(new Courier("", password, ""));
-        functional.verifyErrorResponse(courierLogin, 400, "Недостаточно данных для входа");
+        functional.verifyErrorResponse(courierLogin, SC_BAD_REQUEST, "Недостаточно данных для входа");
     }
 
     @Test
@@ -57,7 +58,7 @@ public class CourierLoginTest {
     @Description("При авторизации под несуществующим пользователем, код ответа 404 и тело ответа {message: Учетная запись не найдена}")
     public void checkingAuthorizationUnderNonExistentUser(){
         Response courierLogin = functional.loginCourier(new Courier(login, password, ""));
-        functional.verifyErrorResponse(courierLogin, 404, "Учетная запись не найдена");
+        functional.verifyErrorResponse(courierLogin, SC_NOT_FOUND, "Учетная запись не найдена");
     }
 
     @After

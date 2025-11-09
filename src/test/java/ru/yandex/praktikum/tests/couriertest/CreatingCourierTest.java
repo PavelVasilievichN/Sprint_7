@@ -7,8 +7,9 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import ru.yandex.praktikum.courier.Courier;
-import ru.yandex.praktikum.courier.step.StepMethods;
+import ru.yandex.praktikum.courier.CourierStep;
 
+import static org.apache.http.HttpStatus.*;
 import static ru.yandex.praktikum.courier.CourierGenerator.*;
 
 public class CreatingCourierTest {
@@ -24,17 +25,17 @@ public class CreatingCourierTest {
         this.firstName = generateCourierFirstName();
     }
 
-    StepMethods functional = new StepMethods();
+    CourierStep functional = new CourierStep();
 
     @Test
     @DisplayName("Проверка что можно создать курьера")
     @Description("При создании нового курьера, код ответа 201, тело ответа {ok: true},")
     public void checkCreatingCourier(){
         Response courier = functional.creatingCourier(new Courier(login, password, firstName));
-        functional.verifyResponseOk(courier, 201, true);
-        Response courierId = functional.loginCourier(new Courier(login, password));
+        functional.verifyResponseOk(courier, SC_CREATED, true);
+        Response courierId = functional.loginCourier(new Courier(login, password, ""));
         id = courierId.path("id").toString();
-        courierId.then().statusCode(200);
+        courierId.then().statusCode(SC_OK);
     }
 
     @Test
@@ -44,7 +45,7 @@ public class CreatingCourierTest {
     public void checkThatCanCreateTwoIdenticalCouriers(){
         functional.creatingCourier(new Courier(login, password, firstName));
         Response courierTwo = functional.creatingCourier(new Courier(login, password, firstName));
-        functional.verifyErrorResponse(courierTwo, 409, "Этот логин уже используется. Попробуйте другой.");
+        functional.verifyErrorResponse(courierTwo, SC_CONFLICT, "Этот логин уже используется. Попробуйте другой.");
     }
 
     @Test
@@ -52,7 +53,7 @@ public class CreatingCourierTest {
     @Description("При создании курьера без пароля, код ответа 400 и {message: Недостаточно данных для создания учетной записи}")
     public void checkingTheCreationOfCourierWithoutPassword() {
         Response courier = functional.creatingCourier(new Courier(login, "", firstName));
-        functional.verifyErrorResponse(courier, 400, "Недостаточно данных для создания учетной записи");
+        functional.verifyErrorResponse(courier, SC_BAD_REQUEST, "Недостаточно данных для создания учетной записи");
     }
 
     @Test
@@ -60,7 +61,7 @@ public class CreatingCourierTest {
     @Description("При создании курьера без логина, код ответа 400 и тело ответа {message: Недостаточно данных для создания учетной записи}")
     public void checkingTheCreationOfCourierWithoutLogin() {
         Response courier = functional.creatingCourier(new Courier("", password, firstName));
-        functional.verifyErrorResponse(courier, 400, "Недостаточно данных для создания учетной записи");
+        functional.verifyErrorResponse(courier, SC_BAD_REQUEST, "Недостаточно данных для создания учетной записи");
     }
 
     @Test
@@ -68,7 +69,7 @@ public class CreatingCourierTest {
     @Description("При создании курьера без входных данных, код ответа 400 и тело ответа {message: Недостаточно данных для создания учетной записи}")
     public void checkingTheCreationOfCourierWithoutInputData() {
         Response courier = functional.creatingCourier(new Courier("", "", ""));
-        functional.verifyErrorResponse(courier, 400, "Недостаточно данных для создания учетной записи");
+        functional.verifyErrorResponse(courier, SC_BAD_REQUEST, "Недостаточно данных для создания учетной записи");
     }
 
     @After

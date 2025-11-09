@@ -6,6 +6,8 @@ import io.restassured.response.Response;
 import org.junit.Test;
 import ru.yandex.praktikum.courier.order.OrderStep;
 
+import static org.apache.http.HttpStatus.SC_OK;
+
 public class ListOfOrdersTest {
 
     @Test
@@ -14,6 +16,6 @@ public class ListOfOrdersTest {
     public void checkingThatListOrdersIsReturnedInTheResponseBody(){
         OrderStep functional =  new OrderStep();
         Response response = functional.listOfOrders();
-        functional.verifyResponseOrdersNotNullValue(response, 200);
+        functional.verifyResponseOrdersNotNullValue(response, SC_OK);
     }
 }

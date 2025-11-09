@@ -11,6 +11,8 @@ import ru.yandex.praktikum.courier.order.Order;
 import ru.yandex.praktikum.courier.order.OrderData;
 import ru.yandex.praktikum.courier.order.OrderStep;
 
+import static org.apache.http.HttpStatus.SC_CREATED;
+
 @RunWith(Parameterized.class)
 public class CreatingOrderParameterizedTest {
     private final Order order;
@@ -37,7 +39,7 @@ public class CreatingOrderParameterizedTest {
     public void checkingIfAnOrderIsCreatedWithDifferentValuesForTheScooterColorParameter(){
         Response creatingOrder = functional.creatingOrder(order);
         trackNomer = creatingOrder.path("track").toString();
-        functional.verifyResponseTrackNotNullValue(creatingOrder, 201);
+        functional.verifyResponseTrackNotNullValue(creatingOrder, SC_CREATED);
     }
 
     @After
