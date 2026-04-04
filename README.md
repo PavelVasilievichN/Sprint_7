@@ -1,4 +1,4 @@
-# Sprint_7
+# automated-tests-api
 
 ## Автотесты для API
 
